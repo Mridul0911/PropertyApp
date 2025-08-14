@@ -1,0 +1,976 @@
+{
+  "info": {
+    "name": "Real Estate Broker & Builder API",
+    "description": "Complete API collection for testing real estate broker and builder MVP backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Broker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Broker\",\n  \"email\": \"broker@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"Broker\",\n  \"language\": \"English\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Builder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Builder\",\n  \"email\": \"builder@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"Builder\",\n  \"language\": \"English\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('authToken', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"broker@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated Broker\",\n  \"language\": \"Hindi\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "profile"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties (Broker)",
+      "item": [
+        {
+          "name": "Create Apartment Property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"Apartment\",\n  \"address\": {\n    \"street\": \"123 Marine Drive\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"400001\",\n    \"landmark\": \"Near Gateway of India\"\n  },\n  \"listingType\": \"Sell\",\n  \"price\": 15000000,\n  \"ownerDetails\": {\n    \"name\": \"Rajesh Sharma\",\n    \"contact\": \"9876543210\",\n    \"email\": \"rajesh@example.com\"\n  },\n  \"towers\": 2,\n  \"floorsPerTower\": 15,\n  \"totalUnits\": 60,\n  \"amenities\": [\"Swimming Pool\", \"Gym\", \"Club House\", \"Garden\", \"Security\"],\n  \"parkingSpaces\": 80,\n  \"isHotProperty\": true,\n  \"description\": \"Luxury apartment complex with sea view\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Plot Property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"Plot\",\n  \"address\": {\n    \"street\": \"Plot No. 456, Sector 21\",\n    \"city\": \"Pune\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"411001\"\n  },\n  \"listingType\": \"Sell\",\n  \"price\": 2500000,\n  \"ownerDetails\": {\n    \"name\": \"Priya Patel\",\n    \"contact\": \"9876543211\"\n  },\n  \"size\": \"1200 sq ft\",\n  \"facing\": \"North\",\n  \"isCorner\": true,\n  \"hasGarden\": false,\n  \"vastuCompliant\": true,\n  \"description\": \"Corner plot with north facing\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create House Property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"House\",\n  \"address\": {\n    \"street\": \"789 Koregaon Park\",\n    \"city\": \"Pune\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"411001\"\n  },\n  \"listingType\": \"Rent\",\n  \"price\": 45000,\n  \"ownerDetails\": {\n    \"name\": \"Amit Kumar\",\n    \"contact\": \"9876543212\"\n  },\n  \"floors\": 2,\n  \"builtUpArea\": \"2400 sq ft\",\n  \"furnishingStatus\": \"Semi-Furnished\",\n  \"hasParking\": true,\n  \"hasGarden\": true,\n  \"description\": \"Beautiful 2-floor house with garden\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Properties",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Properties with Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties?type=Apartment&listingType=Sell&city=Mumbai&minPrice=10000000&maxPrice=20000000&isHotProperty=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "Apartment"
+                },
+                {
+                  "key": "listingType",
+                  "value": "Sell"
+                },
+                {
+                  "key": "city",
+                  "value": "Mumbai"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "10000000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "20000000"
+                },
+                {
+                  "key": "isHotProperty",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Advanced Property Search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties/search/advanced?keyword=mumbai&type=Apartment&minPrice=5000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "properties",
+                "search",
+                "advanced"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "mumbai"
+                },
+                {
+                  "key": "type",
+                  "value": "Apartment"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "5000000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects (Builder)",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley Residency\",\n  \"location\": {\n    \"street\": \"Plot No. 123, Sector 5\",\n    \"city\": \"Pune\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"411001\",\n    \"landmark\": \"Near IT Park\"\n  },\n  \"totalPlotCount\": 50,\n  \"status\": \"Under Construction\",\n  \"description\": \"Premium residential project with modern amenities\",\n  \"amenities\": [\"Club House\", \"Swimming Pool\", \"Garden\", \"Playground\", \"Security\"],\n  \"startDate\": \"2024-01-01\",\n  \"expectedCompletionDate\": \"2025-12-31\",\n  \"approvals\": [\n    {\n      \"approvalType\": \"Building Permission\",\n      \"authority\": \"PMC\",\n      \"approvalNumber\": \"BP/2024/001\",\n      \"approvalDate\": \"2024-01-15\",\n      \"expiryDate\": \"2026-01-15\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Unit to Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"Plot\",\n  \"listingType\": \"Sell\",\n  \"price\": 3500000,\n  \"ownerDetails\": {\n    \"name\": \"Green Valley Developers\",\n    \"contact\": \"9876543213\"\n  },\n  \"size\": \"1500 sq ft\",\n  \"facing\": \"East\",\n  \"isCorner\": false,\n  \"hasGarden\": true,\n  \"vastuCompliant\": true,\n  \"description\": \"Premium plot in Green Valley project\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/PROJECT_ID_HERE/units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects",
+                "PROJECT_ID_HERE",
+                "units"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Gupta\",\n  \"contact\": {\n    \"phone\": \"9876543214\",\n    \"email\": \"rahul@example.com\",\n    \"alternatePhone\": \"9876543215\"\n  },\n  \"budget\": {\n    \"min\": 3000000,\n    \"max\": 8000000\n  },\n  \"propertyInterest\": [\"Apartment\", \"House\"],\n  \"preferredLocations\": [\"Mumbai\", \"Pune\"],\n  \"requirements\": \"2-3 BHK apartment or house with parking and good connectivity\",\n  \"followUpDate\": \"2024-02-15\",\n  \"source\": \"Website\",\n  \"language\": \"English\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customers with Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers?status=Interested&propertyInterest=Apartment&minBudget=5000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Interested"
+                },
+                {
+                  "key": "propertyInterest",
+                  "value": "Apartment"
+                },
+                {
+                  "key": "minBudget",
+                  "value": "5000000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Note to Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Customer showed interest in Marine Drive apartment. Scheduled site visit for next week.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/customers/CUSTOMER_ID_HERE/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "CUSTOMER_ID_HERE",
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Today's Follow-ups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/followup/today",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "followup",
+                "today"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Advanced Customer Search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/search/advanced?keyword=rahul&status=Interested&minBudget=3000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "search",
+                "advanced"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "rahul"
+                },
+                {
+                  "key": "status",
+                  "value": "Interested"
+                },
+                {
+                  "key": "minBudget",
+                  "value": "3000000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deals",
+      "item": [
+        {
+          "name": "Create Property Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": \"CUSTOMER_ID_HERE\",\n  \"property\": \"PROPERTY_ID_HERE\",\n  \"dealType\": \"Property Sale\",\n  \"dealValue\": 14500000,\n  \"commission\": {\n    \"percentage\": 2,\n    \"amount\": 290000\n  },\n  \"paymentTerms\": \"20% advance, 80% on possession\",\n  \"specialConditions\": \"Includes car parking space\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Project Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": \"CUSTOMER_ID_HERE\",\n  \"project\": \"PROJECT_ID_HERE\",\n  \"dealType\": \"Project Unit Sale\",\n  \"dealValue\": 3400000,\n  \"commission\": {\n    \"percentage\": 1.5,\n    \"amount\": 51000\n  },\n  \"paymentTerms\": \"Construction linked payment plan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Deals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Deals with Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deals?status=Completed&dealType=Property Sale&minValue=5000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Completed"
+                },
+                {
+                  "key": "dealType",
+                  "value": "Property Sale"
+                },
+                {
+                  "key": "minValue",
+                  "value": "5000000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Deal Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\",\n  \"specialConditions\": \"Deal completed successfully with all documents\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deals/DEAL_ID_HERE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals",
+                "DEAL_ID_HERE"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Note to Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Customer has agreed to the terms. Proceeding with documentation.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/deals/DEAL_ID_HERE/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals",
+                "DEAL_ID_HERE",
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deals/stats/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deals",
+                "stats",
+                "dashboard"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Export Properties CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/export/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "export",
+                "properties"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Customers CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/export/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "export",
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Deals CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/export/deals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "export",
+                "deals"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Projects CSV (Builder Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/export/projects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "export",
+                "projects"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Available Exports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/export/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "export",
+                "all"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    }
+  ]
+}
